@@ -1,0 +1,45 @@
+---
+import '../../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Discover the best AI tools for real estate professionals. Reviews, comparisons, and guides to help agents, brokers, and investors work smarter with AI." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | AI for Real Estate</title>
+  </head>
+  <body class="min-h-screen bg-white text-gray-900">
+    <header class="border-b border-gray-200">
+      <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-amber-600">AI for Real Estate</a>
+        <ul class="flex gap-6 text-sm">
+          <li><a href="/" class="hover:text-amber-600">Home</a></li>
+          <li><a href="/tools" class="hover:text-amber-600">Tools</a></li>
+          <li><a href="/guides" class="hover:text-amber-600">Guides</a></li>
+          <li><a href="/about" class="hover:text-amber-600">About</a></li>
+          <li><a href="/contact" class="hover:text-amber-600">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-200 mt-16">
+      <div class="max-w-6xl mx-auto px-4 py-8 text-center text-sm text-gray-600">
+        <p>&copy; {new Date().getFullYear()} AI for Real Estate. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

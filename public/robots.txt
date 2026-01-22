@@ -1,0 +1,7 @@
+# robots.txt for aiformarketers.online
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://aiformarketers.online/sitemap-index.xml
